@@ -126,12 +126,12 @@ cd Digilians_Lab6
 
 ### 3.7 Rewrite the Argo CD `repoURL` placeholders
 
-The four Argo CD `Application` manifests (and the root `apps.yaml`) ship with the placeholder URL `https://github.com/REPLACE-ME/cisc814-k8s-lab.git`. Argo CD cannot pull from a placeholder, so you must rewrite these to point at your own fork **before** Part 4.
+The four Argo CD `Application` manifests (and the root `apps.yaml`) ship with the placeholder URL `https://github.com/hagerhamed1420/cisc814-k8s-lab.git`. Argo CD cannot pull from a placeholder, so you must rewrite these to point at your own fork **before** Part 4.
 
 Confirm which files still contain the placeholder:
 
 ```bash
-grep -rl 'REPLACE-ME' --include='*.yaml' .
+grep -rl 'hagerhamed1420' --include='*.yaml' .
 ```
 
 Rewrite all of them in one shot (substitute your own fork URL):
@@ -139,13 +139,13 @@ Rewrite all of them in one shot (substitute your own fork URL):
 ```bash
 YOUR="https://github.com/TasnimElyamany/Digilians_Lab6.git"
 find . -name '*.yaml' -type f -exec \
-  sed -i "s|https://github.com/REPLACE-ME/cisc814-k8s-lab.git|$YOUR|g" {} +
+  sed -i "s|https://github.com/hagerhamed1420/cisc814-k8s-lab.git|$YOUR|g" {} +
 ```
 
 Confirm no placeholders remain:
 
 ```bash
-grep -r 'REPLACE-ME' --include='*.yaml' . && echo "FOUND" || echo "clean"
+grep -r 'hagerhamed1420' --include='*.yaml' . && echo "FOUND" || echo "clean"
 ```
 
 (`clean` means success.) Commit and push:
@@ -542,7 +542,7 @@ kubectl get applications -n argocd
 kubectl get pods --all-namespaces | grep -E "sample-web|podinfo"
 ```
 
-> **If everything is stuck `Unknown` or `ComparisonError`:** the most likely cause is §3.7 was skipped or incomplete. Re-run `grep -r 'REPLACE-ME' --include='*.yaml' .` — if anything matches, run the `sed` rewrite again, then in the Argo CD UI click each app → **Refresh**.
+> **If everything is stuck `Unknown` or `ComparisonError`:** the most likely cause is §3.7 was skipped or incomplete. Re-run `grep -r 'hagerhamed1420' --include='*.yaml' .` — if anything matches, run the `sed` rewrite again, then in the Argo CD UI click each app → **Refresh**.
 
 #### 4.4 — Demonstrate drift detection
 
@@ -903,7 +903,7 @@ k3d cluster create cisc814 \
 ### Argo CD Application stuck `OutOfSync` after a push
 
 - Argo CD's default refresh interval is 3 minutes. Click the Application → **Refresh** to force an immediate check.
-- `repoURL` in the Application still points at `REPLACE-ME`. Re-run the rewrite from §3.7.
+- `repoURL` in the Application still points at `hagerhamed1420`. Re-run the rewrite from §3.7.
 - Repository is private and Argo CD has no credentials. For this lab, make your fork public. In production you would add a `Repository` credential.
 
 ### Argo CD UI shows red exclamation on a child app
